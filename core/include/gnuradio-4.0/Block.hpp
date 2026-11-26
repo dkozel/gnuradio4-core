@@ -34,6 +34,8 @@
 
 #include <gnuradio-4.0/LifeCycle.hpp>
 
+#undef ERROR // windows.h defines ERROR as 0, and it names a state here
+
 namespace gr {
 
 namespace stdx = vir::stdx;

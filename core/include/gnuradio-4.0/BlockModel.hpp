@@ -14,6 +14,8 @@
 #include <memory_resource>
 #include <mutex>
 
+#undef ERROR // windows.h defines ERROR as 0, and it names a state here
+
 namespace gr {
 class BlockModel;
 struct Graph;

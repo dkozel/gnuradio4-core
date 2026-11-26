@@ -32,6 +32,8 @@
 #include <emscripten/threading.h>
 #endif
 
+#undef ERROR // windows.h defines ERROR as 0, and it names a state here
+
 namespace gr {
 
 // A scoped additive editor: existing blocks can supply outputs but can never be destinations.
@@ -129,13 +131,6 @@ public:
     auto takePositions() { return std::move(_positions); }
 };
 } // namespace gr
-
-// Under Windows windows.h defines ERROR as 0.  This messes the ERROR function work::status::ERROR.
-#ifdef _WIN32
-#ifdef ERROR
-#undef ERROR
-#endif // #ifdef ERROR
-#endif // #ifdef _WIN32
 
 // Returns when the sequence leaves oldValue or after timeout_ms, whichever comes first. The producer's notify_all() on
 // the sequence ends the wait. The timeout is a wall-clock bound: the caller may be the only thread of its runtime, and a

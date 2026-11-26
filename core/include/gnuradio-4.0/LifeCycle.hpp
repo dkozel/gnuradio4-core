@@ -12,11 +12,7 @@
 #include <source_location>
 #include <string>
 
-// including windows.h sets a macro ERROR to 0.  This causes compile errors with
-// LIfeCycle.hpp.  If we undefine it, this builds properly.
-#ifdef _WIN32
-#undef ERROR
-#endif
+#undef ERROR // windows.h defines ERROR as 0, and it names a state here
 
 namespace gr::lifecycle {
 /**

@@ -11,6 +11,8 @@
 #include <thread>
 #include <vector>
 
+#undef ERROR // windows.h defines ERROR as 0, and it names a state here
+
 namespace gr {
 
 // Graph.hpp is not parsed here. SchedulerModel names gr::Graph only through a reference, and
