@@ -8,7 +8,8 @@ add_library(
   src/Settings.cpp
   src/Graph.cpp
   src/PluginLoader.cpp
-  src/PmtTypeHelpers.cpp)
+  src/PmtTypeHelpers.cpp
+  src/MemoryMonitor.cpp)
 
 # the shipped schedulers, registered under the keys a graph names them by, and the runtime that builds a graph by name;
 # both need a registry to look the names up in
