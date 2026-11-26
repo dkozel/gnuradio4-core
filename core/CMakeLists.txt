@@ -43,7 +43,8 @@ target_link_libraries(
 # archive to them, so a program that links gnuradio-core alone links.
 #
 # gnuradio-shared-state holds the values that gnuradio-4.0/SharedState.hpp declares and the type information of
-# DynamicPort's port interfaces and of gr::exception.
+# DynamicPort's port interfaces and of gr::exception. Under Windows it also makes the Win32 calls of
+# gnuradio-4.0/thread/thread_affinity.hpp: its thread pool names the threads it starts, and it links no core archive.
 #
 # gnuradio-blocklib-core holds the global block, scheduler and device listing registries. PluginLoader.cpp in the core
 # archive reads them, so a program that builds a gr::Graph needs the library. The library names no core library, so the
@@ -55,6 +56,9 @@ else()
   add_library(gnuradio-shared-state SHARED src/SharedState.cpp src/DynamicPort.cpp src/Exception.cpp)
 endif()
 add_library(gnuradio4::gnuradio-shared-state ALIAS gnuradio-shared-state)
+if(WIN32)
+  target_sources(gnuradio-shared-state PRIVATE src/thread_affinity.cpp)
+endif()
 target_include_directories(gnuradio-shared-state PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include/)
 target_link_libraries(gnuradio-shared-state PRIVATE gnuradio-options gnuradio-meta magic_enum::magic_enum)
 if(WIN32)
